@@ -1,0 +1,84 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tradingbot"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.0",
+    "pandas>=2.0",
+    "pyarrow>=14.0",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+    "kiteconnect>=5.0",
+    "requests>=2.31",
+    "httpx>=0.25",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "import-linter>=2.0",
+]
+
+[project.scripts]
+tradingbot = "tradingbot.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# ---------------------------------------------------------------------------
+# Import-linter contract (Section 2.5, plan T23)
+#
+# Strategies must never import from execution or risk modules — they emit
+# Signal objects only; the RiskManager and OrderManager handle the rest.
+# CI should run: python -m importlinter --config pyproject.toml
+# ---------------------------------------------------------------------------
+
+[tool.importlinter]
+root_packages = ["tradingbot"]
+
+[[tool.importlinter.contracts]]
+name = "Strategies must not import execution"
+type = "forbidden"
+source_modules = [
+    "tradingbot.strategies.orb_breakout",
+    "tradingbot.strategies.rsi2_reversion",
+    "tradingbot.strategies.ema_trend",
+    "tradingbot.strategies.base",
+    "tradingbot.strategies.registry",
+]
+forbidden_modules = [
+    "tradingbot.execution",
+    "tradingbot.risk",
+    "tradingbot.alerts",
+    "tradingbot.live",
+    "tradingbot.portfolio",
+]
+
+[[tool.importlinter.contracts]]
+name = "Indicators must be pure"
+type = "forbidden"
+source_modules = ["tradingbot.indicators"]
+forbidden_modules = [
+    "tradingbot.execution",
+    "tradingbot.data",
+    "tradingbot.alerts",
+    "tradingbot.live",
+]
+
+[[tool.importlinter.contracts]]
+name = "Regime engine must be pure"
+type = "forbidden"
+source_modules = ["tradingbot.regime"]
+forbidden_modules = [
+    "tradingbot.execution",
+    "tradingbot.alerts",
+    "tradingbot.live",
+]

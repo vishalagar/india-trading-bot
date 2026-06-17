@@ -1,0 +1,56 @@
+# Risk parameters — Section 3 (exact numbers; do not change without plan review).
+# These values are loaded ONLY by risk/position_sizer.py, risk/limits.py,
+# and risk/risk_manager.py. Strategies never receive this block.
+
+# Capital base (INR). Refreshed daily at 09:00 from broker equity.
+capital: 1000000
+
+# --- Per-trade risk (Section 3.1) ---
+risk_per_trade_pct: 0.01          # 1.0% of equity
+
+# --- Position sizing (Section 3.2) ---
+# Single-stock notional cap: qty × entry ≤ 10% of equity
+single_stock_notional_cap_pct: 0.10
+# Skip if capped qty × per_unit_risk < 0.25% of risk_amount
+min_risk_fraction: 0.25
+
+# --- Margin rules (Section 3.2) ---
+# Required margin per order ≤ 25% of free margin
+margin_per_order_pct: 0.25
+# Post-trade total margin utilisation ≤ 60%
+margin_utilisation_max_pct: 0.60
+# Gross futures notional across all positions ≤ 2× equity
+futures_notional_max_multiple: 2.0
+
+# --- Circuit breakers (Section 3.3) ---
+circuit_breaker_daily_pct: -0.03      # -3% of start-of-day equity
+circuit_breaker_weekly_pct: -0.06     # -6% week-to-date
+circuit_breaker_monthly_pct: -0.10    # -10% month-to-date (requires manual reset)
+
+# --- Concurrency caps (Section 3.4) ---
+max_positions_total: 8
+max_positions_s1: 2   # ORB_15 — one per index
+max_positions_s2: 5   # RSI2_REVERSION
+max_positions_s3: 2   # EMA_TREND — one per index
+max_sector_positions_s2: 2  # at most 2 of 5 S2 positions in same NSE sector
+
+# --- Stop-loss policy (Section 3.5) ---
+# SL order must be placed within 5 seconds of fill confirmation
+stop_placement_timeout_s: 5
+stop_placement_retry_delay_s: 2
+# SL limit offset from trigger: 0.10%
+sl_limit_offset_pct: 0.0010
+
+# --- Watchdog (Section 3.5 & 2.5) ---
+watchdog_scan_interval_s: 60
+
+# --- Order rate limit (Section 3.7) ---
+order_rate_per_second: 1    # SEBI retail-algo threshold safety
+
+# --- EOD handling (Section 3.6) ---
+intraday_squareoff_hour: 15
+intraday_squareoff_minute: 12
+eod_verify_hour: 15
+eod_verify_minute: 25
+eod_reconcile_hour: 18
+eod_reconcile_minute: 45

@@ -1,0 +1,1 @@
+trade_id,strategy_name,symbol,side,product,qty,entry_price,exit_price,entry_ts,exit_ts,exit_reason,gross_pnl,total_cost,net_pnl,initial_stop_price,r_multiple,holding_bars

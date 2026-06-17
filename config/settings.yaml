@@ -1,0 +1,22 @@
+# Run mode — selects Broker and DataFeed implementations (Section 2.4)
+# Values: backtest | paper | live
+mode: backtest
+
+# Starting capital in INR (Section 3 — also in risk.yaml; kept here for quick reference)
+capital: 1000000
+
+timezone: Asia/Kolkata
+log_level: INFO
+
+data:
+  # Relative paths are resolved from the project root (tradingbot/)
+  parquet_dir: data/
+  nse_holidays_file: src/tradingbot/data/nse_holidays.csv
+  instrument_master_dir: data/instrument_master/
+  continuous_futures_dir: data/continuous/
+
+reports_dir: reports/
+logs_dir: logs/
+
+# NSE public endpoint user-agent (not a secret — goes in settings, not .env)
+nse_user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"

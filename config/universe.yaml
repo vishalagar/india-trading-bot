@@ -1,0 +1,123 @@
+# Universe construction parameters — Section 1.2 (S2 RSI2_REVERSION).
+# Recomputed every Monday before open.
+
+liquidity:
+  # 20-day median daily traded value must be >= ₹100 crore
+  min_median_daily_value_crore: 100
+  # Close price must be > ₹50
+  min_price_inr: 50.0
+
+filters:
+  # Exclude if hit circuit (upper or lower) in the last N sessions
+  circuit_lookback_sessions: 5
+  # Exclude within ±N trading days of a scheduled earnings announcement
+  earnings_buffer_sessions: 2
+  # Exclude if ex-date for split/bonus within next N days
+  ex_date_buffer_days: 5
+  # Ban instrument for N days after circuit lock-out exit (Section 1.2)
+  circuit_ban_days: 60
+
+index_membership:
+  # NIFTY 100 — refreshed from NSE public endpoint weekly.
+  # Fallback hard-coded list here in case the endpoint is unavailable.
+  # NOTE: specified in plan section 1.2 — keep in sync with NSE index changes
+  nifty_100_fallback:
+    - RELIANCE
+    - TCS
+    - HDFCBANK
+    - INFY
+    - ICICIBANK
+    - HINDUNILVR
+    - BHARTIARTL
+    - ITC
+    - KOTAKBANK
+    - LT
+    - AXISBANK
+    - SBIN
+    - BAJFINANCE
+    - ASIANPAINT
+    - MARUTI
+    - TITAN
+    - ULTRACEMCO
+    - WIPRO
+    - HCLTECH
+    - SUNPHARMA
+    - TATAMOTORS
+    - NTPC
+    - POWERGRID
+    - ONGC
+    - JSWSTEEL
+    - TATASTEEL
+    - BAJAJFINSV
+    - ADANIENT
+    - ADANIPORTS
+    - COALINDIA
+    - DIVISLAB
+    - DRREDDY
+    - CIPLA
+    - EICHERMOT
+    - BAJAJ-AUTO
+    - HEROMOTOCO
+    - M&M
+    - TECHM
+    - HDFCLIFE
+    - SBILIFE
+    - NESTLEIND
+    - BRITANNIA
+    - PIDILITIND
+    - DABUR
+    - HAVELLS
+    - SIEMENS
+    - ABB
+    - BOSCHLTD
+    - COLPAL
+    - GODREJCP
+    - GRASIM
+    - HINDALCO
+    - INDUSINDBK
+    - SHREECEM
+    - AMBUJACEM
+    - ACC
+    - BERGEPAINT
+    - MARICO
+    - MCDOWELL-N
+    - MUTHOOTFIN
+    - PAGEIND
+    - TORNTPHARM
+    - APOLLOHOSP
+    - FORTIS
+    - MAXHEALTH
+    - NAUKRI
+    - PERSISTENT
+    - MPHASIS
+    - COFORGE
+    - LTIM
+    - TATACONSUM
+    - CHOLAFIN
+    - BAJAJHLDNG
+    - GLAND
+    - IRCTC
+    - TRENT
+    - DMART
+    - ZOMATO
+    - NYKAA
+    - PAYTM
+    - POLICYBZR
+    - INDIGO
+    - INTERGLOBE
+    - CONCOR
+    - CUMMINSIND
+    - VOLTAS
+    - WHIRLPOOL
+    - DIXON
+    - VEDL
+    - NMDC
+    - SAIL
+    - NATIONALUM
+    - HINDPETRO
+    - BPCL
+    - IOC
+    - GAIL
+    - PETRONET
+    - MGL
+    - IGL

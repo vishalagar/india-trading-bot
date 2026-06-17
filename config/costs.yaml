@@ -1,0 +1,60 @@
+# Transaction cost model — Section 4.1.
+# All rates are fractions (not percentages) unless marked _inr.
+# Date-dependent STT rates are expressed as a list of {from, to, rate} schedules.
+# The cost function must select the rate whose range contains the trade_date.
+
+equity_delivery:
+  brokerage_pct: 0.0              # zero brokerage delivery
+  stt_buy_pct: 0.001              # 0.1% on buy
+  stt_sell_pct: 0.001             # 0.1% on sell
+  exchange_txn_pct: 0.0000297     # NSE: 0.00297% both sides
+  sebi_charges_pct: 0.000001      # ₹10/crore both sides
+  stamp_duty_buy_pct: 0.00015     # 0.015% buy only
+  gst_rate: 0.18                  # 18% on (brokerage + exchange_txn + sebi)
+  dp_charge_inr: 15.93            # ₹15.93 per scrip per sell day
+
+equity_intraday:
+  brokerage_pct: 0.0003           # min(0.03% × V, ₹20) — enforced in code
+  brokerage_cap_inr: 20
+  stt_sell_pct: 0.00025           # 0.025% sell only
+  exchange_txn_pct: 0.0000297
+  sebi_charges_pct: 0.000001
+  stamp_duty_buy_pct: 0.00003     # 0.003%
+  gst_rate: 0.18
+
+index_futures:
+  brokerage_pct: 0.0003           # min(0.03% × V, ₹20) — enforced in code
+  brokerage_cap_inr: 20
+  # STT on sell side only; rate is date-dependent (Section 4.1)
+  # NOTE: specified in plan section 4.1 — do not change without review
+  stt_sell_schedules:
+    - from: "2000-01-01"
+      to: "2024-09-30"
+      rate_pct: 0.0001250         # 0.0125% before 01-Oct-2024
+    - from: "2024-10-01"
+      to: "2026-03-31"
+      rate_pct: 0.0002000         # 0.02% from 01-Oct-2024
+    - from: "2026-04-01"
+      to: null                    # open-ended
+      rate_pct: 0.0005000         # 0.05% from 01-Apr-2026
+  exchange_txn_pct: 0.0000173     # NSE futures: 0.00173% both sides
+  sebi_charges_pct: 0.000001
+  stamp_duty_buy_pct: 0.00002     # 0.002% buy only
+  gst_rate: 0.18
+
+# Options — NOT traded in v1; rates kept for future reference only
+options:
+  brokerage_flat_inr: 20
+  stt_sell_schedules:
+    - from: "2000-01-01"
+      to: "2024-09-30"
+      rate_pct: 0.000625          # 0.0625% on premium
+    - from: "2024-10-01"
+      to: "2026-03-31"
+      rate_pct: 0.001000          # 0.1%
+    - from: "2026-04-01"
+      to: null
+      rate_pct: 0.001500          # 0.15% — cost-hostile for short-gamma (Section intro)
+  exchange_txn_pct: 0.0003503
+  stamp_duty_buy_pct: 0.00003
+  gst_rate: 0.18

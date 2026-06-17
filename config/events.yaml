@@ -1,0 +1,33 @@
+# Event blackout calendar — Section 1.4.
+# Manually maintained. Add dates before each event.
+# Format: YYYY-MM-DD strings.
+# Effect: on these dates, S1 is OFF, S2/S3 take no new entries.
+# Existing S2/S3 positions are kept with their stops (Section 1.3 event guard).
+
+rbi_policy_dates:
+  # RBI Monetary Policy Committee decisions
+  - "2024-02-08"
+  - "2024-04-05"
+  - "2024-06-07"
+  - "2024-08-08"
+  - "2024-10-09"
+  - "2024-12-06"
+  - "2025-02-07"
+  - "2025-04-09"
+  - "2025-06-06"
+  - "2025-08-06"
+  - "2025-10-08"
+  - "2025-12-05"
+  - "2026-02-06"
+  - "2026-04-09"
+
+union_budget_dates:
+  # Presentation day only
+  - "2024-07-23"
+  - "2025-02-01"
+  - "2026-02-01"   # tentative — update when confirmed
+
+election_result_dates:
+  # Result announcement days (not voting days)
+  - "2024-06-04"   # Lok Sabha 2024 general election results
+  # Add state election results as they are announced
